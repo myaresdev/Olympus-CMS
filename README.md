@@ -1,4 +1,4 @@
-# Olympus-CMS — AtomCMS client page for Olympus-UI
+# atom-cms-client-for-olympus-ui — AtomCMS client page for Olympus-UI
 
 The files of [AtomCMS](https://github.com/atom-projects/atom-cms) (MIT, © ObjectRetros) changed to host the [Olympus-UI](https://github.com/myaresdev/Olympus-UI) client. This repository holds only those files, at the paths they have in AtomCMS; everything else is stock AtomCMS. Olympus-UI does not depend on this CMS: the client talks only to the emulator and the asset server.
 
