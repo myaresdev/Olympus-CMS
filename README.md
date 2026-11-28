@@ -1,3 +1,11 @@
+<p align="center">
+  <a href="https://discord.gg/KfvrjXYbah"><img src="https://img.shields.io/badge/Discord-OION%20Labs-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord: OION Labs" height="56"></a>
+  <br>
+  <b><a href="https://discord.gg/KfvrjXYbah">discord.gg/KfvrjXYbah</a></b>
+  <br>
+  support, install guide, announcements · supporto, guida d'installazione, annunci
+</p>
+
 # atom-cms-client-for-olympus-ui — AtomCMS client page for Olympus-UI
 
 The files of [AtomCMS](https://github.com/atom-projects/atom-cms) (MIT, © ObjectRetros) changed to host the [Olympus-UI](https://github.com/myaresdev/Olympus-UI) client. This repository holds only those files, at the paths they have in AtomCMS; everything else is stock AtomCMS. Olympus-UI does not depend on this CMS: the client talks only to the emulator and the asset server.
@@ -5,8 +13,6 @@ The files of [AtomCMS](https://github.com/atom-projects/atom-cms) (MIT, © Objec
 I file di [AtomCMS](https://github.com/atom-projects/atom-cms) (MIT, © ObjectRetros) modificati per ospitare il client [Olympus-UI](https://github.com/myaresdev/Olympus-UI). Questo repository contiene solo quei file, nei percorsi che hanno in AtomCMS; tutto il resto è AtomCMS stock. Olympus-UI non dipende da questo CMS: il client comunica solo con l'emulatore e con l'asset server.
 
 Client: [Olympus-UI](https://github.com/myaresdev/Olympus-UI) · Renderer: [Olympus-renderer](https://github.com/myaresdev/Olympus-renderer) · Server side: [Olympus-UI-plugin](https://github.com/myaresdev/Olympus-UI-plugin) (Arcturus Morningstar 3.5.5)
-
-Discord: [OION Labs](https://discord.gg/KfvrjXYbah) (support, install guide, announcements · supporto, guida d'installazione, annunci)
 
 ---
 
