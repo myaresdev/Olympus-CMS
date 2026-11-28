@@ -6,6 +6,8 @@ I file di [AtomCMS](https://github.com/atom-projects/atom-cms) (MIT, © ObjectRe
 
 Client: [Olympus-UI](https://github.com/myaresdev/Olympus-UI) · Renderer: [Olympus-renderer](https://github.com/myaresdev/Olympus-renderer) · Server side: [Olympus-UI-plugin](https://github.com/myaresdev/Olympus-UI-plugin) (Arcturus Morningstar 3.5.5)
 
+Discord: [OION Labs](https://discord.gg/KfvrjXYbah) (support, install guide, announcements · supporto, guida d'installazione, annunci)
+
 ---
 
 ## 🇬🇧
