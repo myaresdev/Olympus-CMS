@@ -31,6 +31,16 @@ Route::get('/nitro-assets/images/reception/manifest.json', NitroReceptionImagesC
 - The client is served from the folder in `setting('nitro_path')` and opened in the iframe with `?sso=<ticket>`: it is the only contact point between the CMS and the client.
 - Login, registration, housekeeping, articles and shop are stock AtomCMS. Olympus-UI reaches the housekeeping through `housekeeping.externalUrl` in `renderer-config.json`; empty = button hidden.
 
+### Other CMSs
+
+- None of these files is required to run Olympus-UI: a CMS for Arcturus Morningstar that opens a Nitro client can host it unchanged. Verified on AtomCMS only.
+- What the CMS has to do: serve the client build (`dist/`) and `nitro-assets` as static files, write the login ticket to `users.auth_ticket` and open `<client>/index.html?sso=<ticket>`. Configuration, game socket and setup come from the emulator ([Olympus-UI-plugin](https://github.com/myaresdev/Olympus-UI-plugin)).
+- Buttons above the client: cosmetic. A client page with its own home, reload, fullscreen or users-online controls shows them on top of the ones Olympus-UI draws.
+- Microphone and fullscreen: the only change that affects a feature. `allow="microphone; fullscreen"` on the iframe is needed when the client is served from another origin than the page; a `Permissions-Policy` header that denies `microphone` (stock AtomCMS: `microphone=()`) blocks voice messages in any case. Everything else works without either.
+- `manifest.json` route: not needed with the plugin, which sends the list of hotel view images over the game socket.
+- To check on another CMS: whether the client page uses an `<iframe>` and on which origin the client is served; the `Permissions-Policy` header of the client page (`curl -I <url>`).
+- `disconnect` message: `public/assets/js/atom.js` (stock AtomCMS) listens to the `Nitro_LegacyExternalInterface` messages of the client and shows the «disconnected» overlay. Optional: a page that does not listen ignores them.
+
 ---
 
 ## 🇮🇹
@@ -55,3 +65,13 @@ Route::get('/nitro-assets/images/reception/manifest.json', NitroReceptionImagesC
 
 - Il client è servito dalla cartella in `setting('nitro_path')` e aperto nell'iframe con `?sso=<ticket>`: è l'unico punto di contatto fra CMS e client.
 - Login, registrazione, housekeeping, articoli e shop sono AtomCMS stock. Olympus-UI raggiunge l'housekeeping tramite `housekeeping.externalUrl` in `renderer-config.json`; se vuoto il bottone non compare.
+
+### Altri CMS
+
+- Nessuno di questi file è necessario per far funzionare Olympus-UI: un CMS per Arcturus Morningstar che apre un client Nitro può ospitarlo senza modifiche. Verificato solo su AtomCMS.
+- Cosa deve fare il CMS: servire la build del client (`dist/`) e `nitro-assets` come file statici, scrivere il ticket di accesso in `users.auth_ticket` e aprire `<client>/index.html?sso=<ticket>`. Configurazione, socket di gioco e setup arrivano dall'emulatore ([Olympus-UI-plugin](https://github.com/myaresdev/Olympus-UI-plugin)).
+- Bottoni sopra il client: solo estetica. Una pagina client con comandi propri (home, ricarica, fullscreen, utenti online) li mostra sopra quelli disegnati da Olympus-UI.
+- Microfono e fullscreen: l'unica modifica che tocca una funzione. `allow="microphone; fullscreen"` sull'iframe serve quando il client è servito da un'origine diversa da quella della pagina; un header `Permissions-Policy` che vieta `microphone` (AtomCMS stock: `microphone=()`) blocca i messaggi vocali in ogni caso. Tutto il resto funziona anche senza.
+- Rotta `manifest.json`: non serve con il plugin, che invia l'elenco delle immagini della hotel view sul socket di gioco.
+- Da controllare su un altro CMS: se la pagina del client usa un `<iframe>` e da quale origine è servito il client; l'header `Permissions-Policy` della pagina del client (`curl -I <url>`).
+- Messaggio `disconnect`: `public/assets/js/atom.js` (AtomCMS stock) ascolta i messaggi `Nitro_LegacyExternalInterface` del client e mostra il riquadro «disconnected». Facoltativo: una pagina che non li ascolta li ignora.
